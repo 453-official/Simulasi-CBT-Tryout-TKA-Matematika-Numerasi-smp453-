@@ -245,7 +245,7 @@
 
             <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-center">
                 <!-- Langkah 1: Isian Kartu Login TKA -->
-                <form id="loginForm" onsubmit="startExamDirect(event)" class="space-y-5">
+                <form id="loginForm" onsubmit="handleQuickStartExam(event)" class="space-y-5">
                     <div class="pb-2 border-b border-slate-200">
                         <h3 class="text-2xl font-extrabold text-slate-900">Masuk Tryout TKA</h3>
                         <p class="text-xs sm:text-sm text-slate-500 uppercase tracking-wide mt-0.5">SMP EMPAT LIMA 3 MAJENANG - KEDUNGPRING</p>
@@ -476,8 +476,8 @@
     <script>
         // ==================== KONFIGURASI DATABASE SUPABASE ====================
         const DB_CONFIG = {
-            supabaseUrl: '', // Isi: 'https://xxxx.supabase.co'
-            supabaseAnonKey: '', // Isi: 'eyJ...'
+            supabaseUrl: window.CBT_SUPABASE_URL || '',
+            supabaseAnonKey: window.CBT_SUPABASE_ANON_KEY || '',
             tableName: 'tryout_results',
             archiveKey: 'cbt_tka_math_char_smp453_archive_v1'
         };
@@ -1409,6 +1409,7 @@
                 character_score: charPercentage,
                 character_predicate: charPredicate,
                 violations: state.violations,
+                violation_code: PROCTOR_PIN,
                 answers_json: state.answers,
                 finished_at: new Date().toISOString()
             });
