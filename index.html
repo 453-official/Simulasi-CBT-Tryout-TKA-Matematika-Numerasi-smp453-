@@ -231,7 +231,7 @@
 
                 <div class="mt-5 pt-4 border-t border-white/15 text-xs text-blue-100 bg-blue-950/50 p-3 rounded-xl border border-blue-400/25">
                     <p class="font-bold text-yellow-300 mb-1">Penyimpanan Hasil:</p>
-                    <p class="text-[11px]">Tersimpan otomatis ke database Supabase (<code>tryout_results</code>) saat ujian selesai, dengan cadangan lokal bila koneksi terputus.</p>
+                    <p class="text-[11px]">Mode offline aktif (Supabase dinonaktifkan): hasil tersimpan otomatis di arsip lokal browser (<code>localStorage</code>) &amp; bisa diunduh JSON/CSV saat selesai.</p>
                 </div>
                 <div class="mt-5 pt-4 border-t border-white/15 text-xs text-blue-100 bg-white/10 p-3 rounded-xl border border-white/15">
                     <p class="font-bold text-yellow-300 mb-1">Keamanan &amp; Alur Ujian:</p>
@@ -409,7 +409,7 @@
 
             <div class="p-6 sm:p-8 space-y-6">
                 <div id="dbSaveBanner" class="px-4 py-3 rounded-xl border text-xs sm:text-sm font-bold bg-slate-100 border-slate-300 text-slate-700">
-                    Menyimpan hasil tes ke database...
+                    Mode offline (Supabase nonaktif): menyimpan ke arsip lokal browser...
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-200">
@@ -474,10 +474,11 @@
     </div>
 
     <script>
-        // ==================== KONFIGURASI DATABASE SUPABASE ====================
+        // ==================== SUPABASE DINONAKTIFKAN (MODE LOKAL OFFLINE) ====================
         const DB_CONFIG = {
-            supabaseUrl: window.CBT_SUPABASE_URL || '',
-            supabaseAnonKey: window.CBT_SUPABASE_ANON_KEY || '',
+            supabaseEnabled: false,
+            supabaseUrl: '',
+            supabaseAnonKey: '',
             tableName: 'tryout_results',
             archiveKey: 'cbt_tka_math_char_smp453_archive_v1'
         };
@@ -603,6 +604,9 @@
             { id: 'M58', type: 'truefalse', domain: 'Pecahan', passage: 'Bandingkan pecahan 2/5 dan 40%.', text: 'Benar atau Salah: "Nilai 2/5 sama dengan 40%."', options: ['Benar', 'Salah'], correct: 0, explanation: '2/5 = 0,4 = 40%.' },
             { id: 'M59', type: 'single', domain: 'Volume Prisma', passage: 'Prisma segitiga memiliki luas alas 24 cm² dan tinggi prisma 10 cm.', text: 'Volume prisma tersebut adalah .... cm³', options: ['120 cm³', '180 cm³', '240 cm³', '360 cm³'], correct: 2, explanation: 'V = Luas alas × tinggi = 24 × 10 = 240 cm³.' },
             { id: 'M60', type: 'short', domain: 'Operasi Hitung', passage: 'Hitung nilai dari 15 + 25 × 2.', text: 'Hasilnya adalah ....', correct: '65', explanation: 'Perkalian didahulukan: 15 + 50 = 65.' }
+        ,
+            { id: 'M61', type: 'matrix', domain: 'Evaluasi Pernyataan TKA (Tabel)', passage: 'Perhatikan fungsi linear f(x) = 2x + 3 dan data persegi panjang 12 cm × 8 cm.', text: 'Tentukan Benar atau Salah untuk setiap pernyataan berikut:', columns: ['Benar', 'Salah'], statements: [{ label: 'Nilai f(4) sama dengan 11.', correct: 0 }, { label: 'Keliling persegi panjang 40 cm.', correct: 0 }, { label: 'Luas persegi panjang 108 cm².', correct: 1 }], explanation: 'f(4)=11 (Benar), Keliling=2(12+8)=40 cm (Benar), Luas=96 cm² (Salah).' },
+            { id: 'M62', type: 'matching', domain: 'Menjodohkan Konsep Numerasi TKA', passage: 'Pasangkan setiap bentuk soal/kasus numerasi dengan hasil perhitungan yang paling tepat.', text: 'Pilih pasangan yang sesuai untuk tiap pernyataan:', rightOptions: ['24 cm²', '125 cm³', '45 km/jam', '15%'], pairs: [{ left: 'Volume kubus rusuk 5 cm', correctRightIdx: 1 }, { left: 'Luas segitiga alas 8 cm, tinggi 6 cm', correctRightIdx: 0 }, { left: 'Jarak 90 km ditempuh 2 jam', correctRightIdx: 2 }], explanation: '5³=125 cm³; ½×8×6=24 cm²; 90/2=45 km/jam.' }
         ];
 
         // 10 SOAL SURVEI KARAKTER (6 DIMENSI PROFIL PELAJAR PANCASILA)
@@ -1081,6 +1085,34 @@
                         '<span class="font-medium text-slate-800">' + escapeHtml(opt) + '</span></div>';
                 }).join('') + '</div>';
             }
+                        if (q.type === 'matrix' && Array.isArray(q.statements)) {
+                const ansObj = (savedAns && typeof savedAns === 'object') ? savedAns : {};
+                const cols = q.columns || ['Benar', 'Salah'];
+                return '<div class="overflow-x-auto rounded-xl border border-slate-200"><table class="w-full text-sm text-left"><thead class="bg-slate-100 text-slate-700"><tr><th class="p-3 font-bold">Pernyataan</th>' +
+                    cols.map(function(c) { return '<th class="p-3 font-bold text-center w-28">' + escapeHtml(c) + '</th>'; }).join('') +
+                    '</tr></thead><tbody class="divide-y divide-slate-200">' +
+                    q.statements.map(function(st, rIdx) {
+                        return '<tr class="bg-white"><td class="p-3 text-slate-800 font-medium">' + escapeHtml(st.label) + '</td>' +
+                            cols.map(function(c, cIdx) {
+                                const active = ansObj[rIdx] === cIdx;
+                                return '<td class="p-3 text-center"><button type="button" onclick="setMatrixAnswer(' + rIdx + ',' + cIdx + ')" class="px-3 py-1.5 rounded-lg border font-bold text-xs transition ' +
+                                    (active ? 'bg-blue-700 text-white border-blue-700' : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-blue-50') + '">' + escapeHtml(c) + '</button></td>';
+                            }).join('') + '</tr>';
+                    }).join('') + '</tbody></table></div>';
+            }
+            if (q.type === 'matching' && Array.isArray(q.pairs) && Array.isArray(q.rightOptions)) {
+                const ansObj = (savedAns && typeof savedAns === 'object') ? savedAns : {};
+                return '<div class="space-y-3">' + q.pairs.map(function(p, lIdx) {
+                    const selected = ansObj[lIdx] !== undefined ? String(ansObj[lIdx]) : '';
+                    return '<div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center p-3.5 rounded-xl border border-slate-200 bg-slate-50/70">' +
+                        '<div class="sm:col-span-6 font-semibold text-slate-800 text-sm">' + (lIdx + 1) + '. ' + escapeHtml(p.left) + '</div>' +
+                        '<div class="sm:col-span-6"><select onchange="setMatchingAnswer(' + lIdx + ', this.value)" class="w-full px-3 py-2.5 rounded-xl border-2 border-blue-200 focus:border-blue-600 bg-white text-sm font-semibold text-slate-900 outline-none">' +
+                        '<option value="">-- Pilih Pasangan Tepat --</option>' +
+                        q.rightOptions.map(function(rOpt, rIdx) {
+                            return '<option value="' + rIdx + '"' + (selected === String(rIdx) ? ' selected' : '') + '>' + String.fromCharCode(65 + rIdx) + '. ' + escapeHtml(rOpt) + '</option>';
+                        }).join('') + '</select></div></div>';
+                }).join('') + '</div>';
+            }
             const val = savedAns || '';
             return '<div class="max-w-md">' +
                 '<label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Ketik Jawaban Singkat Anda:</label>' +
@@ -1127,7 +1159,9 @@
                     single: 'Pilihan Ganda (Pilih 1 Jawaban)',
                     multiple: 'Pilihan Ganda Kompleks (Pilih >1 Jawaban)',
                     truefalse: 'Pernyataan Benar / Salah',
-                    short: 'Isian Singkat'
+                    short: 'Isian Singkat',
+                    matrix: 'Benar / Salah per Pernyataan (Tabel TKA)',
+                    matching: 'Menjodohkan / Pencocokan (TKA)'
                 };
                 document.getElementById('questionTypeBadge').textContent = typeLabels[q.type] || 'Soal';
                 document.getElementById('questionDomainBadge').textContent = q.domain;
@@ -1145,6 +1179,26 @@
             document.getElementById('nextBtn').classList.toggle('hidden', isLast);
             document.getElementById('finishStageBtn').classList.toggle('hidden', !isLast);
             renderSidebarGrid();
+        }
+
+        
+        function setMatrixAnswer(rowIdx, colIdx) {
+            const cur = (state.answers[state.currentStage][state.currentQIndex] && typeof state.answers[state.currentStage][state.currentQIndex] === 'object')
+                ? Object.assign({}, state.answers[state.currentStage][state.currentQIndex]) : {};
+            cur[rowIdx] = colIdx;
+            state.answers[state.currentStage][state.currentQIndex] = cur;
+            saveSessionToStorage();
+            renderQuestion();
+        }
+        function setMatchingAnswer(leftIdx, rightIdxStr) {
+            const cur = (state.answers[state.currentStage][state.currentQIndex] && typeof state.answers[state.currentStage][state.currentQIndex] === 'object')
+                ? Object.assign({}, state.answers[state.currentStage][state.currentQIndex]) : {};
+            if (rightIdxStr === '') delete cur[leftIdx];
+            else cur[leftIdx] = Number(rightIdxStr);
+            if (Object.keys(cur).length) state.answers[state.currentStage][state.currentQIndex] = cur;
+            else delete state.answers[state.currentStage][state.currentQIndex];
+            saveSessionToStorage();
+            renderQuestion();
         }
 
         function selectSingleAnswer(val) {
@@ -1196,7 +1250,7 @@
                 const isCurrent = i === state.currentQIndex;
                 const isDoubt = !!state.doubts[state.currentStage][i];
                 const ans = state.answers[state.currentStage][i];
-                const isAnswered = ans !== undefined && ans !== '' && (!Array.isArray(ans) || ans.length > 0);
+                const isAnswered = ans !== undefined && ans !== '' && (!Array.isArray(ans) || ans.length > 0) && (typeof ans !== 'object' || Array.isArray(ans) || Object.keys(ans).length > 0);
                 let cls = 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200';
                 if (isCurrent) cls = 'bg-blue-700 text-white border-blue-800 ring-2 ring-blue-300';
                 else if (isDoubt) cls = 'bg-amber-400 text-slate-950 border-amber-500';
@@ -1290,6 +1344,14 @@
             if (q.type === 'short') {
                 return String(userAns).trim().toLowerCase() === String(q.correct).trim().toLowerCase();
             }
+            if (q.type === 'matrix') {
+                if (!Array.isArray(q.statements) || !userAns || typeof userAns !== 'object') return false;
+                return q.statements.every(function(st, i) { return userAns[i] === st.correct; });
+            }
+            if (q.type === 'matching') {
+                if (!Array.isArray(q.pairs) || !userAns || typeof userAns !== 'object') return false;
+                return q.pairs.every(function(p, i) { return Number(userAns[i]) === Number(p.correctRightIdx); });
+            }
             return false;
         }
 
@@ -1302,37 +1364,24 @@
 
         async function saveResultToDatabase(record) {
             const banner = document.getElementById('dbSaveBanner');
-
+            const payload = Object.assign({}, record, {
+                storage_mode: 'offline_local_supabase_disabled',
+                saved_client_at: new Date().toISOString()
+            });
             try {
                 const raw = safeStorageGet(DB_CONFIG.archiveKey) || '[]';
                 const archive = JSON.parse(raw);
-                archive.push(record);
+                archive.push(payload);
                 safeStorageSet(DB_CONFIG.archiveKey, JSON.stringify(archive));
-            } catch (e) {}
-
-            if (!DB_CONFIG.supabaseUrl || !DB_CONFIG.supabaseAnonKey) {
-                banner.className = 'px-4 py-3 rounded-xl border text-xs sm:text-sm font-bold bg-amber-50 border-amber-300 text-amber-900';
-                banner.textContent = 'Hasil tersimpan di penyimpanan lokal browser (isi DB_CONFIG.supabaseUrl & supabaseAnonKey untuk simpan ke database cloud Supabase).';
-                return;
-            }
-
-            try {
-                const res = await fetch(DB_CONFIG.supabaseUrl + '/rest/v1/' + DB_CONFIG.tableName, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'apikey': DB_CONFIG.supabaseAnonKey,
-                        'Authorization': 'Bearer ' + DB_CONFIG.supabaseAnonKey,
-                        'Prefer': 'return=minimal'
-                    },
-                    body: JSON.stringify(record)
-                });
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                banner.className = 'px-4 py-3 rounded-xl border text-xs sm:text-sm font-bold bg-emerald-50 border-emerald-300 text-emerald-900';
-                banner.textContent = '✓ Hasil tes berhasil tersimpan ke database Supabase.';
-            } catch (err) {
-                banner.className = 'px-4 py-3 rounded-xl border text-xs sm:text-sm font-bold bg-red-50 border-red-300 text-red-800';
-                banner.textContent = 'Gagal terhubung ke database (' + err.message + '). Hasil tetap diamankan di cadangan lokal browser.';
+                if (banner) {
+                    banner.className = 'px-4 py-3 rounded-xl border text-xs sm:text-sm font-bold bg-emerald-50 border-emerald-300 text-emerald-900';
+                    banner.textContent = '✓ Supabase dinonaktifkan. Hasil tersimpan di arsip lokal browser (total: ' + archive.length + ' rekaman).';
+                }
+            } catch (e) {
+                if (banner) {
+                    banner.className = 'px-4 py-3 rounded-xl border text-xs sm:text-sm font-bold bg-amber-50 border-amber-300 text-amber-900';
+                    banner.textContent = 'Supabase dinonaktifkan. Gagal menulis arsip lokal: ' + e.message;
+                }
             }
         }
 
