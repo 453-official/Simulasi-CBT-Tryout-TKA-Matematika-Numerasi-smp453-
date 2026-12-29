@@ -2555,6 +2555,25 @@ Proteksi HTML (escapeHtml): Seluruh teks soal, opsi jawaban, dan input isian sin
 
 Untuk langsung digunakan di GitHub Pages atau Google Sites, cukup ganti nama file menjadi index.html. Jika ingin mengaktifkan penyimpanan cloud, isi DB_CONFIG.supabaseUrl dan DB_CONFIG.supabaseAnonKey di bagian awal <script>.
 
+untuk soal ujiannya pastikan tetap 30 soal dari (total 60 soal pilih secara acak setiap kali mencoba kembali), untuk survei cukup 10 soal
+
+Your HTML file is ready
+
+Ikon HTML
+index-v3
+ HTML 
+File index-v3.html sudah diperbarui dengan perubahan berikut:
+
+Bank Soal Matematika & Numerasi (60 Soal, Ambil 30 Acak): Tahap 2 kini memiliki bank 60 soal (M1–M60). Setiap kali peserta memulai atau mengulangi ujian, fungsi prepareRandomizedQuestions(stage2Questions, true, 30) otomatis memilih 30 soal secara acak sekaligus mengacak urutan opsi jawabannya.
+
+Survei Karakter (10 Soal): Tahap 3 disederhanakan menjadi 10 pernyataan (K1–K10) yang tetap mencakup 6 dimensi Profil Pelajar Pancasila dengan durasi 10 menit.
+
+Pembaruan Label & Sesi: Seluruh keterangan jumlah soal di halaman login, badge tahap, rekap hasil (0 / 30 Benar), dan pembahasan akhir telah disesuaikan. STORAGE_KEY dinaikkan ke v3 agar tidak bentrok dengan sesi lama di browser peserta.
+
+Fitur Lintas Perangkat & PIN Pengawas Tetap Aktif: Satu kode PIN pengawas (453) tanpa batas 3x pelanggaran (total pelanggaran tetap dicatat hingga akhir sesi), proteksi safeStorage, escapeHtml, dukungan Fullscreen/WakeLock lintas browser, serta tampilan mobile responsif tetap dipertahankan.
+
+Untuk dipasang di GitHub Pages atau Google Sites, cukup ganti nama file menjadi index.html.
+
 
 
 
@@ -2563,7 +2582,7 @@ Untuk langsung digunakan di GitHub Pages atau Google Sites, cukup ganti nama fil
 
 Gemini adalah AI dan dapat membuat kesalahan.
 
-Diproses dan dianalisis dalam kode
+Menganalisis
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -2785,14 +2804,14 @@ Diproses dan dianalisis dalam kode
                             <span class="w-6 h-6 rounded-lg bg-yellow-400 text-slate-950 font-extrabold flex items-center justify-center shrink-0">2</span>
                             <div>
                                 <p class="font-bold text-white">Tahap 2: Matematika &amp; Numerasi (75 Menit)</p>
-                                <p class="text-blue-200 text-[11px]">25 soal kontekstual, aljabar, geometri &amp; data.</p>
+                                <p class="text-blue-200 text-[11px]">30 soal acak dari bank 60 soal (aljabar, geometri, data).</p>
                             </div>
                         </div>
                         <div class="bg-white/10 border border-white/15 rounded-xl p-2.5 flex items-start gap-2.5">
                             <span class="w-6 h-6 rounded-lg bg-sky-400 text-slate-950 font-extrabold flex items-center justify-center shrink-0">3</span>
                             <div>
-                                <p class="font-bold text-white">Tahap 3: Survei Karakter (25 Menit)</p>
-                                <p class="text-blue-200 text-[11px]">25 pernyataan 6 dimensi Profil Pelajar Pancasila.</p>
+                                <p class="font-bold text-white">Tahap 3: Survei Karakter (10 Menit)</p>
+                                <p class="text-blue-200 text-[11px]">10 pernyataan Profil Pelajar Pancasila.</p>
                             </div>
                         </div>
                     </div>
@@ -3002,20 +3021,20 @@ Diproses dan dianalisis dalam kode
                     </div>
                     <div class="p-4 rounded-2xl border border-blue-200 bg-blue-50/60">
                         <p class="text-xs font-bold text-blue-800 uppercase">Tahap 2: Matematika &amp; Numerasi (75 Menit)</p>
-                        <p id="resStage2Summary" class="text-xl font-extrabold text-slate-900 mt-1">0 / 25 Benar</p>
+                        <p id="resStage2Summary" class="text-xl font-extrabold text-slate-900 mt-1">0 / 30 Benar</p>
                         <p id="resStage2Category" class="text-xs text-slate-600 mt-1">Kategori: Perlu Intervensi</p>
                     </div>
                     <div class="p-4 rounded-2xl border border-purple-200 bg-purple-50/60">
-                        <p class="text-xs font-bold text-purple-800 uppercase">Tahap 3: Survei Karakter (25 Menit)</p>
+                        <p class="text-xs font-bold text-purple-800 uppercase">Tahap 3: Survei Karakter (10 Menit)</p>
                         <p id="resCharacterScore" class="text-xl font-extrabold text-slate-900 mt-1">0%</p>
-                        <p class="text-xs text-slate-600 mt-1">Indeks 6 Dimensi Profil Pelajar Pancasila (25 Soal)</p>
+                        <p class="text-xs text-slate-600 mt-1">Indeks 6 Dimensi Profil Pelajar Pancasila (10 Soal)</p>
                     </div>
                 </div>
 
                 <div>
                     <h3 class="text-lg font-extrabold text-slate-900 mb-3 flex items-center gap-2">
                         <span class="w-2 h-6 bg-blue-700 rounded-full"></span>
-                        Rekap &amp; Pembahasan Singkat Matematika &amp; Numerasi (25 Soal)
+                        Rekap &amp; Pembahasan Singkat Matematika &amp; Numerasi (30 Soal)
                     </h3>
                     <div id="reviewListContainer" class="space-y-3 max-h-[420px] overflow-y-auto pr-2 border border-slate-200 rounded-2xl p-4 bg-slate-50"></div>
                 </div>
@@ -3043,7 +3062,7 @@ Diproses dan dianalisis dalam kode
 
         // SATU KODE PENGAWAS (PELANGGARAN & RESET)
         const PROCTOR_PIN = '453';
-        const STORAGE_KEY = 'cbt_tka_math_char_smp453_session_v2';
+        const STORAGE_KEY = 'cbt_tka_math_char_smp453_session_v3';
 
         // ==================== 1. BANK SOAL ====================
         const stage1Questions = [
@@ -3126,36 +3145,56 @@ Diproses dan dianalisis dalam kode
             { id: 'M22', type: 'single', domain: 'Barisan', passage: 'Baris 1: 12 kursi, baris 2: 15, baris 3: 18, dst.', text: 'Banyak kursi baris ke-10 adalah ....', options: ['30 kursi', '33 kursi', '36 kursi', '39 kursi'], correct: 3, explanation: '12 + (9 × 3) = 39 kursi.' },
             { id: 'M23', type: 'truefalse', domain: 'Luas', passage: 'Lantai 4 m × 3 m dipasang keramik 40 cm × 40 cm.', text: 'Benar atau Salah: "Dibutuhkan tepat 75 keping keramik."', options: ['Benar', 'Salah'], correct: 0, explanation: '120.000 / 1.600 = 75 keping.' },
             { id: 'M24', type: 'short', domain: 'Akar', passage: 'Hitung nilai √144 + √81.', text: 'Hasilnya adalah ....', correct: '21', explanation: '12 + 9 = 21.' },
-            { id: 'M25', type: 'single', domain: 'Rata-rata', passage: 'Rata-rata 5 ulangan adalah 82; 4 nilai awal: 78, 80, 84, 85.', text: 'Nilai ulangan ke-5 adalah ....', options: ['81', '82', '83', '84'], correct: 2, explanation: '410 - 327 = 83.' }
+            { id: 'M25', type: 'single', domain: 'Rata-rata', passage: 'Rata-rata 5 ulangan adalah 82; 4 nilai awal: 78, 80, 84, 85.', text: 'Nilai ulangan ke-5 adalah ....', options: ['81', '82', '83', '84'], correct: 2, explanation: '410 - 327 = 83.' },
+            { id: 'M26', type: 'single', domain: 'Bilangan', passage: 'Sebuah toko membeli 5 lusin buku tulis seharga Rp240.000.', text: 'Harga beli per buah buku adalah ....', options: ['Rp3.500', 'Rp4.000', 'Rp4.500', 'Rp5.000'], correct: 1, explanation: '5 lusin = 60 buah. 240.000 / 60 = Rp4.000.' },
+            { id: 'M27', type: 'single', domain: 'Perbandingan', passage: 'Uang Ani dan Budi berbanding 3:5. Jika jumlah uang mereka Rp160.000,', text: 'Selisih uang Ani dan Budi adalah ....', options: ['Rp20.000', 'Rp30.000', 'Rp40.000', 'Rp50.000'], correct: 2, explanation: '(5-3)/(5+3) × 160.000 = (2/8) × 160.000 = Rp40.000.' },
+            { id: 'M28', type: 'short', domain: 'Pangkat', passage: 'Hitung nilai dari 2⁴ + 3³.', text: 'Hasilnya adalah ....', correct: '43', explanation: '16 + 27 = 43.' },
+            { id: 'M29', type: 'truefalse', domain: 'Geometri', passage: 'Jumlah seluruh sudut dalam sebuah segitiga selalu 180°.', text: 'Benar atau Salah: "Jika dua sudut segitiga 50° dan 60°, maka sudut ketiganya 70°."', options: ['Benar', 'Salah'], correct: 0, explanation: '180° - (50° + 60°) = 70°.' },
+            { id: 'M30', type: 'single', domain: 'Kubus', passage: 'Sebuah kubus memiliki panjang rusuk 8 cm.', text: 'Volume kubus tersebut adalah .... cm³', options: ['256 cm³', '384 cm³', '512 cm³', '640 cm³'], correct: 2, explanation: 'V = s³ = 8 × 8 × 8 = 512 cm³.' },
+            { id: 'M31', type: 'single', domain: 'Kubus', passage: 'Sebuah kubus memiliki panjang rusuk 5 cm.', text: 'Luas permukaan kubus tersebut adalah .... cm²', options: ['100 cm²', '125 cm²', '150 cm²', '175 cm²'], correct: 2, explanation: 'L = 6 × s² = 6 × 25 = 150 cm².' },
+            { id: 'M32', type: 'multiple', domain: 'Bilangan Prima', passage: 'Perhatikan himpunan bilangan bulat dari 1 sampai 10.', text: 'Bilangan yang termasuk bilangan PRIMA adalah ....', options: ['2', '3', '7', '9'], correct: [0, 1, 2], explanation: 'Bilangan prima antara 1-10 adalah 2, 3, 5, 7.' },
+            { id: 'M33', type: 'single', domain: 'Aritmetika Sosial', passage: 'Pedagang membeli barang Rp100.000 lalu menjualnya Rp120.000.', text: 'Persentase keuntungan pedagang tersebut adalah ....', options: ['15%', '20%', '25%', '30%'], correct: 1, explanation: '(20.000 / 100.000) × 100% = 20%.' },
+            { id: 'M34', type: 'short', domain: 'Aljabar', passage: 'Diketahui persamaan linear 3x + 5 = 20.', text: 'Nilai x yang memenuhi adalah ....', correct: '5', explanation: '3x = 15 → x = 5.' },
+            { id: 'M35', type: 'truefalse', domain: 'Koordinat', passage: 'Titik A berada di koordinat (3, -4).', text: 'Benar atau Salah: "Titik A terletak di Kuadran IV."', options: ['Benar', 'Salah'], correct: 0, explanation: 'x positif dan y negatif berada di Kuadran IV.' },
+            { id: 'M36', type: 'single', domain: 'Peluang', passage: 'Dua koin dilempar bersamaan satu kali.', text: 'Peluang munculnya keduanya GAMBAR adalah ....', options: ['1/4', '1/2', '3/4', '1/3'], correct: 0, explanation: 'Ruang sampel: {AA, AG, GA, GG}. Peluang GG = 1/4.' },
+            { id: 'M37', type: 'single', domain: 'Statistika', passage: 'Data tinggi badan: 150, 152, 155, 158, 160 cm.', text: 'Median dari data tersebut adalah ....', options: ['152 cm', '155 cm', '156 cm', '158 cm'], correct: 1, explanation: 'Nilai tengah dari 5 data terurut adalah 155 cm.' },
+            { id: 'M38', type: 'single', domain: 'Geometri', passage: 'Sebuah trapesium memiliki sisi sejajar 10 cm dan 14 cm, serta tinggi 6 cm.', text: 'Luas trapesium tersebut adalah .... cm²', options: ['64 cm²', '72 cm²', '84 cm²', '96 cm²'], correct: 1, explanation: 'L = ½ × (10 + 14) × 6 = 72 cm².' },
+            { id: 'M39', type: 'short', domain: 'Lingkaran', passage: 'Sebuah roda memiliki jari-jari 14 cm (π = 22/7).', text: 'Keliling roda tersebut adalah .... cm', correct: '88', explanation: 'K = 2 × (22/7) × 14 = 88 cm.' },
+            { id: 'M40', type: 'single', domain: 'Perbandingan Berbalik Nilai', passage: '6 pekerja menyelesaikan pekerjaan dalam 12 hari.', text: 'Jika dikerjakan 9 pekerja, pekerjaan selesai dalam ....', options: ['6 hari', '8 hari', '9 hari', '10 hari'], correct: 1, explanation: '(6 × 12) / 9 = 72 / 9 = 8 hari.' },
+            { id: 'M41', type: 'multiple', domain: 'Bangun Datar', passage: 'Perhatikan sifat-sifat bangun datar segi empat.', text: 'Bangun yang keempat sisinya sama panjang adalah ....', options: ['Persegi', 'Belah ketupat', 'Persegi panjang', 'Trapesium'], correct: [0, 1], explanation: 'Persegi dan belah ketupat memiliki 4 sisi sama panjang.' },
+            { id: 'M42', type: 'truefalse', domain: 'Akar & Pangkat', passage: 'Bandingkan nilai √225 dan 15.', text: 'Benar atau Salah: "Nilai √225 sama dengan 15."', options: ['Benar', 'Salah'], correct: 0, explanation: '15 × 15 = 225, jadi √225 = 15.' },
+            { id: 'M43', type: 'single', domain: 'Kecepatan', passage: 'Jarak kota A ke B adalah 180 km, ditempuh dengan kecepatan 60 km/jam.', text: 'Waktu tempuh perjalanan adalah ....', options: ['2 jam', '2,5 jam', '3 jam', '3,5 jam'], correct: 2, explanation: 't = s / v = 180 / 60 = 3 jam.' },
+            { id: 'M44', type: 'short', domain: 'Barisan Geometri', passage: 'Barisan: 2, 4, 8, 16, ....', text: 'Suku ke-6 dari barisan tersebut adalah ....', correct: '64', explanation: 'Setiap suku dikali 2: 2, 4, 8, 16, 32, 64.' },
+            { id: 'M45', type: 'single', domain: 'Sudut', passage: 'Dua sudut saling berpelurus dengan besar salah satunya 65°.', text: 'Besar sudut lainnya adalah ....', options: ['25°', '105°', '115°', '125°'], correct: 2, explanation: '180° - 65° = 115°.' },
+            { id: 'M46', type: 'single', domain: 'Kerucut', passage: 'Kerucut memiliki jari-jari 7 cm dan tinggi 12 cm (π = 22/7).', text: 'Volume kerucut tersebut adalah .... cm³', options: ['308 cm³', '462 cm³', '616 cm³', '770 cm³'], correct: 2, explanation: 'V = ⅓ × (22/7) × 49 × 12 = 616 cm³.' },
+            { id: 'M47', type: 'truefalse', domain: 'Bilangan Bulat', passage: 'Hitung hasil dari (-12) × (-5).', text: 'Benar atau Salah: "Hasilnya adalah -60."', options: ['Benar', 'Salah'], correct: 1, explanation: 'Negatif × negatif = positif (+60).' },
+            { id: 'M48', type: 'single', domain: 'Peluang', passage: 'Sebuah dadu bersisi 6 dilempar satu kali.', text: 'Peluang muncul mata dadu genap adalah ....', options: ['1/6', '1/3', '1/2', '2/3'], correct: 2, explanation: 'Mata dadu genap: {2, 4, 6} → 3/6 = 1/2.' },
+            { id: 'M49', type: 'short', domain: 'Geometri', passage: 'Panjang sisi-sisi belah ketupat adalah 13 cm.', text: 'Keliling belah ketupat tersebut adalah .... cm', correct: '52', explanation: '4 × 13 = 52 cm.' },
+            { id: 'M50', type: 'single', domain: 'Persamaan Garis', passage: 'Diketahui persamaan garis y = 4x - 7.', text: 'Gradien (kemiringan) garis tersebut adalah ....', options: ['-7', '4', '-4', '7'], correct: 1, explanation: 'Pada y = mx + c, gradien m = 4.' },
+            { id: 'M51', type: 'single', domain: 'Aritmetika Sosial', passage: 'Seseorang menabung Rp1.000.000 dengan bunga tunggal 6% per tahun.', text: 'Bunga yang diperoleh setelah 1 tahun adalah ....', options: ['Rp40.000', 'Rp50.000', 'Rp60.000', 'Rp75.000'], correct: 2, explanation: '6% × 1.000.000 = Rp60.000.' },
+            { id: 'M52', type: 'multiple', domain: 'Bilangan', passage: 'Perhatikan kelipatan dari bilangan 6.', text: 'Bilangan yang merupakan kelipatan 6 adalah ....', options: ['18', '24', '30', '35'], correct: [0, 1, 2], explanation: '18, 24, dan 30 habis dibagi 6; 35 tidak.' },
+            { id: 'M53', type: 'truefalse', domain: 'Statistika', passage: 'Data: 4, 6, 8, 10.', text: 'Benar atau Salah: "Rata-rata (mean) data tersebut adalah 7."', options: ['Benar', 'Salah'], correct: 0, explanation: '(4+6+8+10)/4 = 28/4 = 7.' },
+            { id: 'M54', type: 'single', domain: 'Geometri', passage: 'Sebuah jajar genjang memiliki alas 15 cm dan tinggi 8 cm.', text: 'Luas jajar genjang tersebut adalah .... cm²', options: ['60 cm²', '90 cm²', '120 cm²', '150 cm²'], correct: 2, explanation: 'L = alas × tinggi = 15 × 8 = 120 cm².' },
+            { id: 'M55', type: 'short', domain: 'Skala', passage: 'Jarak dua kota sebenarnya 20 km. Digambar dengan skala 1:500.000.', text: 'Jarak kedua kota pada peta adalah .... cm', correct: '4', explanation: '2.000.000 cm / 500.000 = 4 cm.' },
+            { id: 'M56', type: 'single', domain: 'Aljabar', passage: 'Jika a = 3 dan b = -2,', text: 'Nilai dari 2a - 3b adalah ....', options: ['0', '6', '10', '12'], correct: 3, explanation: '2(3) - 3(-2) = 6 + 6 = 12.' },
+            { id: 'M57', type: 'single', domain: 'Pythagoras', passage: 'Segitiga siku-siku memiliki sisi siku-siku 6 cm dan 8 cm.', text: 'Panjang sisi miring (hipotenusa) adalah ....', options: ['9 cm', '10 cm', '12 cm', '14 cm'], correct: 1, explanation: '√(6² + 8²) = √100 = 10 cm.' },
+            { id: 'M58', type: 'truefalse', domain: 'Pecahan', passage: 'Bandingkan pecahan 2/5 dan 40%.', text: 'Benar atau Salah: "Nilai 2/5 sama dengan 40%."', options: ['Benar', 'Salah'], correct: 0, explanation: '2/5 = 0,4 = 40%.' },
+            { id: 'M59', type: 'single', domain: 'Volume Prisma', passage: 'Prisma segitiga memiliki luas alas 24 cm² dan tinggi prisma 10 cm.', text: 'Volume prisma tersebut adalah .... cm³', options: ['120 cm³', '180 cm³', '240 cm³', '360 cm³'], correct: 2, explanation: 'V = Luas alas × tinggi = 24 × 10 = 240 cm³.' },
+            { id: 'M60', type: 'short', domain: 'Operasi Hitung', passage: 'Hitung nilai dari 15 + 25 × 2.', text: 'Hasilnya adalah ....', correct: '65', explanation: 'Perkalian didahulukan: 15 + 50 = 65.' }
         ];
 
-        // 25 SOAL SURVEI KARAKTER (6 DIMENSI PROFIL PELAJAR PANCASILA)
+        // 10 SOAL SURVEI KARAKTER (6 DIMENSI PROFIL PELAJAR PANCASILA)
         const characterQuestions = [
             { id: 'K1', dimension: 'Beriman & Berakhlak Mulia', text: 'Saya berdoa sebelum dan sesudah belajar dengan penuh kesungguhan.' },
             { id: 'K2', dimension: 'Beriman & Berakhlak Mulia', text: 'Saya selalu berusaha berkata jujur meskipun melakukan kesalahan.' },
-            { id: 'K3', dimension: 'Beriman & Berakhlak Mulia', text: 'Saya menjaga kebersihan lingkungan kelas dan membuang sampah pada tempatnya.' },
-            { id: 'K4', dimension: 'Beriman & Berakhlak Mulia', text: 'Saya bersikap sopan dan menghormati guru serta orang tua.' },
-            { id: 'K5', dimension: 'Berkebinekaan Global', text: 'Saya menghargai teman yang memiliki latar belakang, budaya, atau pendapat berbeda.' },
-            { id: 'K6', dimension: 'Berkebinekaan Global', text: 'Saya tetap mau berteman dan bekerja sama dengan siapa saja tanpa membeda-bedakan.' },
-            { id: 'K7', dimension: 'Berkebinekaan Global', text: 'Saya tidak mengejek kebiasaan atau logat bicara teman dari daerah lain.' },
-            { id: 'K8', dimension: 'Berkebinekaan Global', text: 'Saya tertarik mempelajari keragaman budaya di Indonesia dan dunia.' },
-            { id: 'K9', dimension: 'Bergotong Royong', text: 'Saya aktif ikut serta saat ada kegiatan piket kelas atau kerja bakti sekolah.' },
-            { id: 'K10', dimension: 'Bergotong Royong', text: 'Dalam tugas kelompok, saya menyelesaikan bagian tugas saya dengan tanggung jawab.' },
-            { id: 'K11', dimension: 'Bergotong Royong', text: 'Saya bersedia membantu teman yang mengalami kesulitan memahami pelajaran.' },
-            { id: 'K12', dimension: 'Bergotong Royong', text: 'Saya mendengarkan pendapat teman sebelum mengambil keputusan bersama.' },
-            { id: 'K13', dimension: 'Mandiri', text: 'Saya menyiapkan perlengkapan belajar sendiri tanpa menunggu disuruh orang tua.' },
-            { id: 'K14', dimension: 'Mandiri', text: 'Saya tetap berusaha menyelesaikan tugas yang sulit sebelum meminta bantuan.' },
-            { id: 'K15', dimension: 'Mandiri', text: 'Saya dapat mengatur waktu antara belajar, beristirahat, dan bermain.' },
-            { id: 'K16', dimension: 'Mandiri', text: 'Saya memperbaiki kesalahan belajar setelah menerima masukan dari guru.' },
-            { id: 'K17', dimension: 'Mandiri', text: 'Saya mengerjakan ulangan atau tryout dengan usaha sendiri tanpa mencontek.' },
-            { id: 'K18', dimension: 'Bernalar Kritis', text: 'Saya memeriksa kembali kebenaran informasi sebelum mempercayai atau menyebarkannya.' },
-            { id: 'K19', dimension: 'Bernalar Kritis', text: 'Saya senang mengajukan pertanyaan untuk memahami alasan di balik suatu materi pelajaran.' },
-            { id: 'K20', dimension: 'Bernalar Kritis', text: 'Saat menghadapi masalah, saya mencoba menganalisis penyebabnya terlebih dahulu.' },
-            { id: 'K21', dimension: 'Bernalar Kritis', text: 'Saya mempertimbangkan bukti atau data saat menyimpulkan hasil diskusi.' },
-            { id: 'K22', dimension: 'Kreatif', text: 'Saya suka mencari cara baru atau berbeda untuk menyelesaikan soal atau tugas.' },
-            { id: 'K23', dimension: 'Kreatif', text: 'Saya berani menyampaikan ide-ide baru saat diskusi kelompok di kelas.' },
-            { id: 'K24', dimension: 'Kreatif', text: 'Saya dapat memanfaatkan barang atau media sederhana untuk mendukung karya belajar.' },
-            { id: 'K25', dimension: 'Kreatif', text: 'Saya terbuka terhadap saran teman untuk menyempurnakan ide atau proyek saya.' }
+            { id: 'K3', dimension: 'Berkebinekaan Global', text: 'Saya menghargai teman yang memiliki latar belakang, budaya, atau pendapat berbeda.' },
+            { id: 'K4', dimension: 'Berkebinekaan Global', text: 'Saya tetap mau berteman dan bekerja sama dengan siapa saja tanpa membeda-bedakan.' },
+            { id: 'K5', dimension: 'Bergotong Royong', text: 'Saya aktif ikut serta saat ada kegiatan piket kelas atau kerja bakti sekolah.' },
+            { id: 'K6', dimension: 'Bergotong Royong', text: 'Dalam tugas kelompok, saya menyelesaikan bagian tugas saya dengan tanggung jawab.' },
+            { id: 'K7', dimension: 'Mandiri', text: 'Saya tetap berusaha menyelesaikan tugas yang sulit sebelum meminta bantuan.' },
+            { id: 'K8', dimension: 'Mandiri', text: 'Saya mengerjakan ulangan atau tryout dengan usaha sendiri tanpa mencontek.' },
+            { id: 'K9', dimension: 'Bernalar Kritis', text: 'Saya memeriksa kembali kebenaran informasi sebelum mempercayai atau menyebarkannya.' },
+            { id: 'K10', dimension: 'Kreatif', text: 'Saya suka mencari cara baru atau berbeda untuk menyelesaikan soal atau tugas.' }
         ];
 
         // ==================== 2. SAFE STORAGE & HELPERS ====================
@@ -3189,8 +3228,12 @@ Diproses dan dianalisis dalam kode
             return copy;
         }
 
-        function prepareRandomizedQuestions(rawList, shuffleOptions) {
-            return shuffleArray(rawList).map(function(q) {
+        function prepareRandomizedQuestions(rawList, shuffleOptions, pickCount) {
+            var list = shuffleArray(rawList);
+            if (typeof pickCount === 'number' && pickCount > 0 && pickCount < list.length) {
+                list = list.slice(0, pickCount);
+            }
+            return list.map(function(q) {
                 const cloned = JSON.parse(JSON.stringify(q));
                 if (!shuffleOptions || !Array.isArray(cloned.options) || cloned.type === 'truefalse') return cloned;
                 const indexedOpts = cloned.options.map(function(text, origIdx) { return { text: text, origIdx: origIdx }; });
@@ -3230,7 +3273,7 @@ Diproses dan dianalisis dalam kode
         const stageConfig = {
             1: { title: 'TAHAP 1: LATIHAN NUMERASI (10 MENIT)', duration: 10 * 60, badgeClass: 'bg-emerald-100 text-emerald-800' },
             2: { title: 'TAHAP 2: MATEMATIKA & NUMERASI (75 MENIT)', duration: 75 * 60, badgeClass: 'bg-blue-100 text-blue-800' },
-            3: { title: 'TAHAP 3: SURVEI KARAKTER (25 MENIT)', duration: 25 * 60, badgeClass: 'bg-purple-100 text-purple-800' }
+            3: { title: 'TAHAP 3: SURVEI KARAKTER (10 MENIT)', duration: 10 * 60, badgeClass: 'bg-purple-100 text-purple-800' }
         };
 
         function getStageQuestions(stageNum) { return state.questionsByStage[stageNum] || []; }
@@ -3522,7 +3565,7 @@ Diproses dan dianalisis dalam kode
 
             state.questionsByStage = {
                 1: prepareRandomizedQuestions(stage1Questions, true),
-                2: prepareRandomizedQuestions(stage2Questions, true),
+                2: prepareRandomizedQuestions(stage2Questions, true, 30),
                 3: prepareRandomizedQuestions(characterQuestions, false)
             };
 
@@ -3953,5 +3996,5 @@ Diproses dan dianalisis dalam kode
     </script>
 </body>
 </html>
-index-v2.html
-Menampilkan index-v2.html.
+index-v3.html
+Menampilkan index-v3.html.
