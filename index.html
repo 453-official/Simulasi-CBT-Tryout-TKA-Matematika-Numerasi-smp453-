@@ -485,7 +485,7 @@
 
         // SATU KODE PENGAWAS (PELANGGARAN & RESET)
         const PROCTOR_PIN = '453';
-        const STORAGE_KEY = 'cbt_tka_math_char_smp453_session_v3';
+        const STORAGE_KEY = 'cbt_tka_math_char_smp453_session_v4';
 
         // ==================== 1. BANK SOAL ====================
         const stage1Questions = [
@@ -566,16 +566,16 @@
             { id: 'M20', type: 'multiple', domain: 'Pecahan', passage: 'Perhatikan pecahan 3/4.', text: 'Bentuk yang setara dengan 3/4 adalah ....', options: ['0,75', '75%', '6/8', '0,34'], correct: [0, 1, 2], explanation: '3/4 = 0,75 = 75% = 6/8.' },
             { id: 'M21', type: 'single', domain: 'Waktu', passage: 'Dalam 24 jam, 1/3 tidur dan 1/4 kegiatan sekolah.', text: 'Total waktu untuk keduanya adalah ....', options: ['10 jam', '12 jam', '14 jam', '16 jam'], correct: 2, explanation: '8 + 6 = 14 jam.' },
             { id: 'M22', type: 'single', domain: 'Barisan', passage: 'Baris 1: 12 kursi, baris 2: 15, baris 3: 18, dst.', text: 'Banyak kursi baris ke-10 adalah ....', options: ['30 kursi', '33 kursi', '36 kursi', '39 kursi'], correct: 3, explanation: '12 + (9 × 3) = 39 kursi.' },
-            { id: 'M23', type: 'truefalse', domain: 'Luas', passage: 'Lantai 4 m × 3 m dipasang keramik 40 cm × 40 cm.', text: 'Benar atau Salah: "Dibutuhkan tepat 75 keping keramik."', options: ['Benar', 'Salah'], correct: 0, explanation: '120.000 / 1.600 = 75 keping.' },
+            { id: 'M23', type: 'truefalse', domain: 'Luas', passage: 'Lantai 4 m × 3 m dipasang keramik 40 cm × 40 cm (potongan keramik dapat dimanfaatkan kembali).', text: 'Benar atau Salah: "Dibutuhkan tepat 75 keping keramik."', options: ['Benar', 'Salah'], correct: 0, explanation: 'Luas lantai = 400 × 300 = 120.000 cm²; luas satu keping = 1.600 cm²; 120.000 / 1.600 = 75 keping (termasuk pemanfaatan potongan pada baris terakhir).' },
             { id: 'M24', type: 'short', domain: 'Akar', passage: 'Hitung nilai √144 + √81.', text: 'Hasilnya adalah ....', correct: '21', explanation: '12 + 9 = 21.' },
             { id: 'M25', type: 'single', domain: 'Rata-rata', passage: 'Rata-rata 5 ulangan adalah 82; 4 nilai awal: 78, 80, 84, 85.', text: 'Nilai ulangan ke-5 adalah ....', options: ['81', '82', '83', '84'], correct: 2, explanation: '410 - 327 = 83.' },
             { id: 'M26', type: 'single', domain: 'Bilangan', passage: 'Sebuah toko membeli 5 lusin buku tulis seharga Rp240.000.', text: 'Harga beli per buah buku adalah ....', options: ['Rp3.500', 'Rp4.000', 'Rp4.500', 'Rp5.000'], correct: 1, explanation: '5 lusin = 60 buah. 240.000 / 60 = Rp4.000.' },
-            { id: 'M27', type: 'single', domain: 'Perbandingan', passage: 'Uang Ani dan Budi berbanding 3:5. Jika jumlah uang mereka Rp160.000,', text: 'Selisih uang Ani dan Budi adalah ....', options: ['Rp20.000', 'Rp30.000', 'Rp40.000', 'Rp50.000'], correct: 2, explanation: '(5-3)/(5+3) × 160.000 = (2/8) × 160.000 = Rp40.000.' },
+            { id: 'M27', type: 'single', domain: 'Perbandingan', passage: 'Uang Ani dan Budi berbanding 3:5. Jika jumlah uang mereka Rp160.000.', text: 'Selisih uang Ani dan Budi adalah ....', options: ['Rp20.000', 'Rp30.000', 'Rp40.000', 'Rp50.000'], correct: 2, explanation: '(5-3)/(5+3) × 160.000 = (2/8) × 160.000 = Rp40.000.' },
             { id: 'M28', type: 'short', domain: 'Pangkat', passage: 'Hitung nilai dari 2⁴ + 3³.', text: 'Hasilnya adalah ....', correct: '43', explanation: '16 + 27 = 43.' },
             { id: 'M29', type: 'truefalse', domain: 'Geometri', passage: 'Jumlah seluruh sudut dalam sebuah segitiga selalu 180°.', text: 'Benar atau Salah: "Jika dua sudut segitiga 50° dan 60°, maka sudut ketiganya 70°."', options: ['Benar', 'Salah'], correct: 0, explanation: '180° - (50° + 60°) = 70°.' },
             { id: 'M30', type: 'single', domain: 'Kubus', passage: 'Sebuah kubus memiliki panjang rusuk 8 cm.', text: 'Volume kubus tersebut adalah .... cm³', options: ['256 cm³', '384 cm³', '512 cm³', '640 cm³'], correct: 2, explanation: 'V = s³ = 8 × 8 × 8 = 512 cm³.' },
             { id: 'M31', type: 'single', domain: 'Kubus', passage: 'Sebuah kubus memiliki panjang rusuk 5 cm.', text: 'Luas permukaan kubus tersebut adalah .... cm²', options: ['100 cm²', '125 cm²', '150 cm²', '175 cm²'], correct: 2, explanation: 'L = 6 × s² = 6 × 25 = 150 cm².' },
-            { id: 'M32', type: 'multiple', domain: 'Bilangan Prima', passage: 'Perhatikan himpunan bilangan bulat dari 1 sampai 10.', text: 'Bilangan yang termasuk bilangan PRIMA adalah ....', options: ['2', '3', '7', '9'], correct: [0, 1, 2], explanation: 'Bilangan prima antara 1-10 adalah 2, 3, 5, 7.' },
+            { id: 'M32', type: 'multiple', domain: 'Bilangan Prima', passage: 'Perhatikan himpunan bilangan bulat dari 1 sampai 10.', text: 'Bilangan yang termasuk bilangan PRIMA adalah ....', options: ['1', '3', '7', '9'], correct: [1, 2], explanation: 'Bilangan prima antara 1 dan 10 adalah 2, 3, 5, 7. Pada pilihan yang tersedia, hanya 3 dan 7 yang prima; 1 bukan bilangan prima dan 9 dapat dibagi 3.' },
             { id: 'M33', type: 'single', domain: 'Aritmetika Sosial', passage: 'Pedagang membeli barang Rp100.000 lalu menjualnya Rp120.000.', text: 'Persentase keuntungan pedagang tersebut adalah ....', options: ['15%', '20%', '25%', '30%'], correct: 1, explanation: '(20.000 / 100.000) × 100% = 20%.' },
             { id: 'M34', type: 'short', domain: 'Aljabar', passage: 'Diketahui persamaan linear 3x + 5 = 20.', text: 'Nilai x yang memenuhi adalah ....', correct: '5', explanation: '3x = 15 → x = 5.' },
             { id: 'M35', type: 'truefalse', domain: 'Koordinat', passage: 'Titik A berada di koordinat (3, -4).', text: 'Benar atau Salah: "Titik A terletak di Kuadran IV."', options: ['Benar', 'Salah'], correct: 0, explanation: 'x positif dan y negatif berada di Kuadran IV.' },
@@ -1342,7 +1342,21 @@
                     q.correct.every(function(v, i) { return v === userAns[i]; });
             }
             if (q.type === 'short') {
-                return String(userAns).trim().toLowerCase() === String(q.correct).trim().toLowerCase();
+                const norm = function(s) {
+                    return String(s).toLowerCase().trim()
+                        .replace(/^rp\.?\s*/, '')
+                        .replace(/\s*(cm²|cm³|cm2|cm3|cm|m²|m³|m|km|liter|l|jam|menit|hari|keping|siswa|kursi|ubin|buah|%)\s*$/, '')
+                        .replace(/\s+/g, '')
+                        .replace(/\.(?=\d{3}(\D|$))/g, '')
+                        .replace(',', '.');
+                };
+                const answers = [q.correct].concat(Array.isArray(q.accepted) ? q.accepted : []);
+                return answers.some(function(a) {
+                    const x = norm(userAns), y = norm(a);
+                    if (x === y) return true;
+                    if (/^-?\d+(\.\d+)?$/.test(x) && /^-?\d+(\.\d+)?$/.test(y)) return Number(x) === Number(y);
+                    return false;
+                });
             }
             if (q.type === 'matrix') {
                 if (!Array.isArray(q.statements) || !userAns || typeof userAns !== 'object') return false;
